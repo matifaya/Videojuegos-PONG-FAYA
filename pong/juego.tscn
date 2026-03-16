@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cf00qqe1fjl0r"]
+
+[ext_resource type="Texture2D" uid="uid://dp5vxcenvfhtf" path="res://barrita.png" id="1_g3dr0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvuhb"]
+size = Vector2(179, 43.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n74ki"]
+size = Vector2(20, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipdbw"]
+size = Vector2(2, 19)
+
+[node name="Juego" type="Node2D" unique_id=1874890082]
+position = Vector2(22, 5)
+
+[node name="Techo" type="StaticBody2D" parent="." unique_id=295011447]
+position = Vector2(-46, -91)
+
+[node name="CollisionShape2D2" type="Sprite2D" parent="Techo" unique_id=188700139]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Techo" unique_id=1050659173]
+shape = SubResource("RectangleShape2D_gvuhb")
+
+[node name="Piso" type="StaticBody2D" parent="." unique_id=858198537]
+position = Vector2(-19, 43)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso" unique_id=629311823]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso" unique_id=1800789846]
+position = Vector2(-27, 4)
+shape = SubResource("RectangleShape2D_gvuhb")
+
+[node name="ParedIzq" type="StaticBody2D" parent="." unique_id=2113390926]
+position = Vector2(-146, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzq" unique_id=2008898345]
+shape = SubResource("RectangleShape2D_n74ki")
+
+[node name="ParedDer" type="StaticBody2D" parent="." unique_id=366900001]
+position = Vector2(-146, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=992475531]
+position = Vector2(200, 5)
+shape = SubResource("RectangleShape2D_n74ki")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=713550291]
+position = Vector2(-106, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Jugador" unique_id=938259560]
+position = Vector2(-9.536743e-07, 8.34465e-07)
+rotation = 1.5707964
+scale = Vector2(0.010860182, 0.017217161)
+texture = ExtResource("1_g3dr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=796806879]
+shape = SubResource("RectangleShape2D_ipdbw")
