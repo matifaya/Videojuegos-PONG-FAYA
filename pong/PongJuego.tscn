@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://do6l6eay0k2ne"]
+
+[ext_resource type="Script" uid="uid://dbdub0rk5lxl2" path="res://juego.gd" id="1_0xe3r"]
+[ext_resource type="Texture2D" uid="uid://dwvyptie21isd" path="res://parede.png" id="2_3wf0w"]
+[ext_resource type="Script" uid="uid://dm5gtxlttvt0x" path="res://jugador.gd" id="3_u1cc8"]
+[ext_resource type="Texture2D" uid="uid://dp5vxcenvfhtf" path="res://barrita.png" id="4_e1ii4"]
+[ext_resource type="Script" uid="uid://dvym8emtji3sq" path="res://rival.gd" id="5_2ivy0"]
+[ext_resource type="Script" uid="uid://cnjbqign5wg4g" path="res://pelota.gd" id="6_bi2lg"]
+[ext_resource type="Texture2D" uid="uid://bjrdfwukxl7cc" path="res://—Pngtree—a worn and dirty baseball_20764785.png" id="7_q4om6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvuhb"]
+size = Vector2(179, 43.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n74ki"]
+size = Vector2(20, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipdbw"]
+size = Vector2(4, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cpk6b"]
+radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icdfu"]
+size = Vector2(16, 102)
+
+[node name="Juego" type="Node2D" unique_id=1874890082]
+position = Vector2(459, 240)
+script = ExtResource("1_0xe3r")
+
+[node name="Techo" type="StaticBody2D" parent="." unique_id=295011447]
+position = Vector2(-46, -91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Techo" unique_id=1050659173]
+shape = SubResource("RectangleShape2D_gvuhb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Techo/CollisionShape2D" unique_id=1311539225]
+position = Vector2(1.2055035, 0.7290658)
+rotation = -1.5328532
+scale = Vector2(0.06487827, 0.062339056)
+texture = ExtResource("2_3wf0w")
+
+[node name="Piso" type="StaticBody2D" parent="." unique_id=858198537]
+position = Vector2(-19, 43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso" unique_id=1800789846]
+position = Vector2(-27, 4)
+shape = SubResource("RectangleShape2D_gvuhb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso/CollisionShape2D" unique_id=629311823]
+position = Vector2(1.9999995, -2.9999995)
+rotation = 1.5838268
+scale = Vector2(0.05611841, 0.063155346)
+texture = ExtResource("2_3wf0w")
+
+[node name="ParedIzq" type="StaticBody2D" parent="." unique_id=2113390926]
+position = Vector2(-146, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzq" unique_id=2008898345]
+shape = SubResource("RectangleShape2D_n74ki")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParedIzq/CollisionShape2D" unique_id=184833839]
+position = Vector2(-1.1999339, 1.9819136)
+rotation = -0.010046866
+scale = Vector2(0.028976845, 0.051982068)
+texture = ExtResource("2_3wf0w")
+
+[node name="ParedDer" type="StaticBody2D" parent="." unique_id=366900001]
+position = Vector2(-146, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDer" unique_id=992475531]
+position = Vector2(200, 5)
+shape = SubResource("RectangleShape2D_n74ki")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParedDer/CollisionShape2D" unique_id=1676772547]
+position = Vector2(3.2911239, -0.030083865)
+rotation = 3.1284628
+scale = Vector2(0.031200109, 0.051982068)
+texture = ExtResource("2_3wf0w")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=713550291]
+position = Vector2(-118, -22)
+script = ExtResource("3_u1cc8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=796806879]
+shape = SubResource("RectangleShape2D_ipdbw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Jugador/CollisionShape2D" unique_id=938259560]
+position = Vector2(3.8146973e-06, -2.861023e-06)
+rotation = 1.5707964
+scale = Vector2(0.02045751, 0.036347825)
+texture = ExtResource("4_e1ii4")
+
+[node name="Rival" type="CharacterBody2D" parent="." unique_id=1888234759]
+position = Vector2(28, -22)
+script = ExtResource("5_2ivy0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rival" unique_id=1827578667]
+shape = SubResource("RectangleShape2D_ipdbw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Rival/CollisionShape2D" unique_id=190340646]
+position = Vector2(3.8146973e-06, -2.861023e-06)
+rotation = 1.5707964
+scale = Vector2(0.02045751, 0.036347825)
+texture = ExtResource("4_e1ii4")
+
+[node name="Pelota" type="CharacterBody2D" parent="." unique_id=1446967445]
+position = Vector2(-46, -21)
+script = ExtResource("6_bi2lg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pelota" unique_id=241722878]
+shape = SubResource("CircleShape2D_cpk6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pelota/CollisionShape2D" unique_id=941805943]
+position = Vector2(1.3411045e-06, -1.9967556e-06)
+scale = Vector2(0.0026041798, 0.002604165)
+texture = ExtResource("7_q4om6")
+
+[node name="PuntajeJugador" type="Label" parent="." unique_id=49885023]
+offset_left = -66.0
+offset_top = -151.0
+offset_right = -26.0
+offset_bottom = -128.0
+text = "0"
+
+[node name="PuntajeRival" type="Label" parent="." unique_id=1563351421]
+offset_left = -44.0
+offset_top = -151.0
+offset_right = -4.0
+offset_bottom = -128.0
+text = "0"
+
+[node name="AreaIzq" type="Area2D" parent="." unique_id=1964923127]
+position = Vector2(-127, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaIzq" unique_id=1800170347]
+shape = SubResource("RectangleShape2D_icdfu")
+
+[node name="AreaDer" type="Area2D" parent="." unique_id=1489294926]
+position = Vector2(-127, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDer" unique_id=2096998907]
+position = Vector2(163, 1)
+shape = SubResource("RectangleShape2D_icdfu")
+
+[connection signal="body_entered" from="AreaIzq" to="." method="_on_area_izq_body_entered"]
+[connection signal="body_entered" from="AreaDer" to="." method="_on_area_der_body_entered"]
